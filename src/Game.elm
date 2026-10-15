@@ -287,6 +287,9 @@ viewGame (Game game) =
                 []
                 Card.viewCard
                 game.waste
+            , Html.div
+                [ class "board__foundations" ]
+                (List.map (viewFoundation game.foundations) Card.allSuits)
             ]
         ]
 
@@ -313,3 +316,30 @@ viewPile attributes placeholder viewTopCard cards =
             [] ->
                 placeholder
         )
+
+
+{-| Render a card with the correct rank and suit for this foundation pile if
+it isn't empty. Otherwise, render a placeholder that shows its suit.
+
+TODO: Make this interactive
+
+-}
+viewFoundation : Foundations -> Card.Suit -> Html.Html msg
+viewFoundation foundations suit =
+    let
+        cards =
+            case getFoundationForSuit foundations suit of
+                Just rank ->
+                    [ Card.new suit rank ]
+
+                Nothing ->
+                    []
+    in
+    viewPile
+        [ class "pile--foundation" ]
+        [ Html.span
+            [ class "pile__placeholder" ]
+            [ Html.text (Card.suitToGlyph suit) ]
+        ]
+        Card.viewCard
+        cards

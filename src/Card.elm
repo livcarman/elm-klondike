@@ -2,7 +2,10 @@ module Card exposing
     ( Card
     , Rank(..)
     , Suit(..)
+    , allSuits
+    , new
     , newDeck
+    , suitToGlyph
     , viewCard
     , viewCardBack
     )
@@ -182,6 +185,22 @@ suitToColor suit =
 
         Hearts ->
             Red
+
+
+suitToGlyph : Suit -> String
+suitToGlyph suit =
+    case suit of
+        Spades ->
+            "♠"
+
+        Clubs ->
+            "♣"
+
+        Diamonds ->
+            "♦"
+
+        Hearts ->
+            "♥"
 
 
 

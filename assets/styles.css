@@ -29,24 +29,6 @@ body {
 }
 
 
-/* Layout
-   ========================================================================== */
-
-/**
- * 1. Lay the cards out in rows.
- * 2. Allow the deck to wrap onto new rows as the viewport narrows.
- * 3. Keep a small gap between the cropped glyph boxes.
- * 4. Keep the deck away from the viewport edge.
- */
-
-.deck {
-    display: flex; /* 1 */
-    flex-wrap: wrap; /* 2 */
-    gap: 4px; /* 3 */
-    padding: 1rem; /* 4 */
-}
-
-
 /* Playing cards
    ========================================================================== */
 
@@ -165,7 +147,6 @@ body {
 /**
  * The top row and the tableau are arranged into seven columns.
  * The stock and waste piles take up the first two columns, respectively.
- * The foundations use the last four columns.
  *
  * 1. Lay the piles out on a grid.
  * 2. Use the card scale so the column width resolves to the card width.
@@ -179,6 +160,21 @@ body {
     font-size: var(--playing-card-font-size); /* 2 */
     grid-template-columns: repeat(7, var(--playing-card-width)); /* 3 */
     gap: 1rem; /* 4 */
+}
+
+/**
+ * The foundations are in the top row with the stock and waste, but they use
+ * the last four columns.
+ *
+ * 1. Put the foundations in the last four columns of the top row.
+ * 2. Lay the foundations out in a row.
+ * 3. Keep the same gap between the foundations as between the columns.
+ */
+
+.board__foundations {
+    grid-column: 4 / -1; /* 1 */
+    display: flex; /* 2 */
+    gap: 1rem; /* 3 */
 }
 
 /**
@@ -208,7 +204,7 @@ body {
  * foundation.
  *
  * 1. Scale the glyph relative to the card scale on the pile.
- * 2. Tint the glyph a lighter felt green so it reads as part of the table.
+ * 2. Tint the glyph a lighter felt green. Make it read as part of the table.
  * 3. Keep a click or drag from selecting the glyph as text.
  */
 
@@ -216,5 +212,6 @@ body {
     font-size: 0.35em; /* 1 */
     line-height: 1; /* 1 */
     color: #4f9f68; /* 2 */
+    opacity: 0.25; /* 2 */
     user-select: none; /* 3 */
 }

@@ -8,7 +8,7 @@ module Game exposing
 
 import Card
 import Html
-import Html.Attributes exposing (class, id)
+import Html.Attributes exposing (class, classList, id, style)
 
 
 
@@ -273,6 +273,10 @@ TODO: Make this interactive
 -}
 viewGame : Game -> Html.Html msg
 viewGame (Game game) =
+    let
+        viewTableauColumnById columnId =
+            viewTableauColumn columnId (getTableauColumn columnId game.tableau)
+    in
     Html.div
         [ class "board", id "game-board" ]
         [ Html.div
@@ -291,6 +295,12 @@ viewGame (Game game) =
                 [ class "board__foundations" ]
                 (List.map (viewFoundation game.foundations) Card.allSuits)
             ]
+        , Html.div
+            [ class "board__tableau" ]
+            (List.map
+                viewTableauColumnById
+                allTableauColumnIds
+            )
         ]
 
 
@@ -343,3 +353,25 @@ viewFoundation foundations suit =
         ]
         Card.viewCard
         cards
+
+
+{-| Render a tableau column as a cascade of cards.
+The face-down cards are first, then the face up cards.
+In both lists, the last card is the one on top
+
+TODO: Make this interactive
+
+-}
+viewTableauColumn : TableauColumnId -> TableauColumn -> Html.Html msg
+viewTableauColumn columnId column =
+    let
+        isEmpty =
+            List.isEmpty column.faceDown && List.isEmpty column.faceUp
+    in
+    Html.div
+        [ class "tableau-column"
+        , classList [ ( "tableau-column--empty", isEmpty ) ]
+        ]
+        (List.map (always Card.viewCardBack) column.faceDown
+            ++ List.map Card.viewCard column.faceUp
+        )

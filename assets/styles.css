@@ -215,3 +215,34 @@ body {
     opacity: 0.25; /* 2 */
     user-select: none; /* 3 */
 }
+
+/**
+ * A tableau column is a cascade. Each card covers most of the card above it.
+ *
+ * 1. Stack the cards vertically.
+ * 2. Keep the column at least one card tall, even if it's empty.
+ */
+
+.tableau-column {
+    position: relative;
+    display: flex; /* 1 */
+    flex-direction: column; /* 1 */
+    min-block-size: var(--playing-card-height); /* 2 */
+}
+
+/**
+ * Pull each card up over the card above it. For face-down cards, we only show
+ * a thin strip so players can see it's there. For face-up cards, we show
+ * enough that players can read the rank and suit.
+ *
+ * 1. Show a thin strip of a face-down card.
+ * 2. Show the corner of a face-up card.
+ */
+
+.tableau-column > .playing-card--faceDown + .playing-card {
+    margin-block-start: calc(0.08em - var(--playing-card-height)); /* 1 */
+}
+
+.tableau-column > .playing-card:not(.playing-card--faceDown) + .playing-card {
+    margin-block-start: calc(0.2em - var(--playing-card-height)); /* 2 */
+}

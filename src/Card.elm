@@ -1,4 +1,11 @@
-module Card exposing (Card, Suit, newDeck, viewCard, viewCardBack)
+module Card exposing
+    ( Card
+    , Rank(..)
+    , Suit(..)
+    , newDeck
+    , viewCard
+    , viewCardBack
+    )
 
 import Html
 import Html.Attributes exposing (class)
@@ -225,7 +232,7 @@ cardToString card =
     -}
     0x0001F0A0
         + suitOffset (getSuit card)
-        + rankOffset (getRankValue (getRank card))
+        + rankOffset (getCardRankValue card)
         |> Char.fromCode
         |> String.fromChar
 

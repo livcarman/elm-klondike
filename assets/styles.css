@@ -59,6 +59,7 @@ body {
  * 2. Move the glyph to align the visible card inside the crop.
  * 3. Crop the font box to the visible height of the glyph.
  * 4. Crop the font box to the visible width of the glyph.
+ * 5. Match the border radius of the playing card glyph.
  */
 
 :root {
@@ -66,6 +67,7 @@ body {
     --playing-card-glyph-top: 0.045em; /* 2 */
     --playing-card-height: 0.764em; /* 3 */
     --playing-card-width: 0.574em; /* 4 */
+    --playing-card-border-radius: 0.03em; /* 5 */
 }
 
 /**
@@ -89,7 +91,7 @@ body {
  */
 
 .playing-card {
-    border-radius: 0.04em; /* 13 */
+    border-radius: var(--playing-card-border-radius); /* 13 */
     cursor: pointer; /* 11 */
     user-select: none; /* 12 */
     display: inline-block; /* 1 */
@@ -138,4 +140,81 @@ body {
 .playing-card--faceDown {
     background-color: #e5ebff;
     color: #2b24b4;
+}
+
+
+/* Game board
+   ========================================================================== */
+
+/**
+ * 1. Keep the board away from the viewport edge.
+ * 2. Stack the toolbar, the top row, and the tableau with a gap between them.
+ * 3. Size the single column to its content rather than the viewport, so every
+ *    row is exactly as wide as the seven card columns.
+ */
+
+.board {
+    position: relative;
+    padding: 1rem; /* 1 */
+    display: grid; /* 2 */
+    gap: 1rem; /* 2 */
+    justify-content: start; /* 3 */
+}
+
+
+/**
+ * The top row and the tableau are arranged into seven columns.
+ * The stock and waste piles take up the first two columns, respectively.
+ * The foundations use the last four columns.
+ *
+ * 1. Lay the piles out on a grid.
+ * 2. Use the card scale so the column width resolves to the card width.
+ * 3. Make seven columns, one card wide each.
+ * 4. Keep the same gap between the columns in both rows.
+ */
+
+.board__top,
+.board__tableau {
+    display: grid; /* 1 */
+    font-size: var(--playing-card-font-size); /* 2 */
+    grid-template-columns: repeat(7, var(--playing-card-width)); /* 3 */
+    gap: 1rem; /* 4 */
+}
+
+/**
+ * A pile shows only its top card. An empty pile shows a blank slot where the
+ * card would be.
+ *
+ * 1. Use the card scale to keep the sizing consistent with cards.
+ * 2. Size the slot to match one card.
+ * 3. Mark the slot with a faint shadow on the felt.
+ * 4. Lay the card out as a flex item.
+ * 5. Center a placeholder in the slot.
+ */
+
+.pile {
+    display: flex; /* 4 */
+    align-items: center; /* 5 */
+    justify-content: center; /* 5 */
+    font-size: var(--playing-card-font-size); /* 1 */
+    inline-size: var(--playing-card-width); /* 2 */
+    block-size: var(--playing-card-height); /* 2 */
+    border-radius: var(--playing-card-border-radius); /* 3 */
+    background-color: rgba(0, 0, 0, 0.15); /* 3 */
+}
+
+/**
+ * An empty pile can show a placeholder glyph, such as the suit of a
+ * foundation.
+ *
+ * 1. Scale the glyph relative to the card scale on the pile.
+ * 2. Tint the glyph a lighter felt green so it reads as part of the table.
+ * 3. Keep a click or drag from selecting the glyph as text.
+ */
+
+.pile__placeholder {
+    font-size: 0.35em; /* 1 */
+    line-height: 1; /* 1 */
+    color: #4f9f68; /* 2 */
+    user-select: none; /* 3 */
 }

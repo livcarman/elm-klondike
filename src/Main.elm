@@ -2,26 +2,21 @@ module Main exposing (main)
 
 import Browser
 import Card
+import Game
 import Html
-import Html.Attributes exposing (class, id)
 
 
 
 -- MODEL
 
 
-type alias Table =
-    { deck : List Card.Card
-    }
-
-
 type Model
-    = Started Table
+    = Started Game.Game
 
 
 init : () -> ( Model, Cmd Msg )
 init () =
-    ( Started { deck = Card.newDeck }
+    ( Started (Game.newGame Card.newDeck)
     , Cmd.none
     )
 
@@ -46,12 +41,8 @@ update _ model =
 view : Model -> Html.Html Msg
 view model =
     case model of
-        Started table ->
-            Html.div
-                [ class "board", id "game-board" ]
-                [ Html.div [ class "deck" ]
-                    (Card.viewCardBack :: List.map Card.viewCard table.deck)
-                ]
+        Started game ->
+            Game.viewGame game
 
 
 

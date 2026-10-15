@@ -1,0 +1,8 @@
+{
+  "targets": {
+    "Klondike": {
+      "inputs": ["src/Main.elm"],
+      "output": "dist/elm.js"
+    }
+  }
+}

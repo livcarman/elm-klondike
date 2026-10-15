@@ -1,0 +1,141 @@
+/*! elm-klondike | Copyright (C) 2026 Liv Carman | GPL-3.0-or-later */
+
+/* Dependencies
+   ========================================================================== */
+
+/**
+ * normalize.css: Make browser defaults start from a consistent baseline.
+ */
+
+@import "../node_modules/normalize.css/normalize.css";
+
+/* Page
+   ========================================================================== */
+
+/**
+ * Give the page the look of a green felt card table.
+ *
+ * 1. Use Noto Sans for the UI, the same family as the card glyph font.
+ * 2. Fill the whole viewport, even when the content is short.
+ * 3. Use a felt green as the base color.
+ * 4. Use a transparent felt texture.
+ */
+
+body {
+    font-family: "Noto Sans", sans-serif; /* 1 */
+    min-height: 100vh; /* 2 */
+    background-color: #2f7a4b; /* 3 */
+    background-image: url("felt.png"); /* 4 */
+}
+
+
+/* Layout
+   ========================================================================== */
+
+/**
+ * 1. Lay the cards out in rows.
+ * 2. Allow the deck to wrap onto new rows as the viewport narrows.
+ * 3. Keep a small gap between the cropped glyph boxes.
+ * 4. Keep the deck away from the viewport edge.
+ */
+
+.deck {
+    display: flex; /* 1 */
+    flex-wrap: wrap; /* 2 */
+    gap: 4px; /* 3 */
+    padding: 1rem; /* 4 */
+}
+
+
+/* Playing cards
+   ========================================================================== */
+
+/**
+ * The card size is shared by the cards and their board slots.
+ * The em values resolve against the font size of the element that uses them,
+ * so every user must set the card font size first.
+ *
+ * 1. Set the glyph scale.
+ * 2. Move the glyph to align the visible card inside the crop.
+ * 3. Crop the font box to the visible height of the glyph.
+ * 4. Crop the font box to the visible width of the glyph.
+ */
+
+:root {
+    --playing-card-font-size: 12rem; /* 1 */
+    --playing-card-glyph-top: 0.045em; /* 2 */
+    --playing-card-height: 0.764em; /* 3 */
+    --playing-card-width: 0.574em; /* 4 */
+}
+
+/**
+ * The Unicode playing card glyphs include a lot of font metric space around the
+ * visible card art. The outer element defines the layout box we want and clips
+ * the glyph to that box.
+ *
+ * 1. Let the card participate in flex layout like a small replaced object.
+ * 2. Provide a positioning context for the absolutely positioned glyph.
+ * 3. Hide the font metric space outside the card bounds.
+ * 4. Match the white interior of the playing card glyph.
+ * 5. Keep padding outside the glyph crop so it adds to the final size.
+ * 6. Use a font that is known to contain the playing card glyphs.
+ * 7. Apply the glyph scale.
+ * 8. Apply the crop width.
+ * 9. Apply the crop height.
+ * 10. Avoid adding extra line box height inside the crop.
+ * 11. Show that the card can be clicked.
+ * 12. Keep a click from selecting the glyph as text.
+ * 13. Add a border-radius that matches the glyph's rounded corners.
+ */
+
+.playing-card {
+    border-radius: 0.04em; /* 13 */
+    cursor: pointer; /* 11 */
+    user-select: none; /* 12 */
+    display: inline-block; /* 1 */
+    position: relative; /* 2 */
+    overflow: hidden; /* 3 */
+    background-color: white; /* 4 */
+    box-sizing: content-box; /* 5 */
+    font-family: "Noto Sans Symbols 2", sans-serif; /* 6 */
+    font-size: var(--playing-card-font-size); /* 7 */
+    inline-size: var(--playing-card-width); /* 8 */
+    block-size: var(--playing-card-height); /* 9 */
+    line-height: 1; /* 10 */
+}
+
+/**
+ * 1. Take the glyph out of normal text layout so its font metrics do not affect
+ *    the card's layout size.
+ * 2. Apply the vertical offset inside the crop box.
+ * 3. Start horizontal positioning from the middle of the crop box.
+ * 4. Keep the glyph's own line box from adding extra height.
+ * 5. Center the glyph around the horizontal midpoint.
+ */
+
+.playing-card__glyph {
+    position: absolute; /* 1 */
+    inset-block-start: var(--playing-card-glyph-top); /* 2 */
+    inset-inline-start: 50%; /* 3 */
+    line-height: 1; /* 4 */
+    transform: translateX(-50%); /* 5 */
+}
+
+/**
+ * 1. Black suits (clubs, spades) render in black
+ * 2. Red suits (hearts, diamonds) render in red
+ * 3. Face down cards render in blue
+ */
+
+.playing-card--black {
+    color: black; /* 1 */
+}
+
+.playing-card--red {
+    color: red; /* 2 */
+}
+
+.playing-card--faceDown {
+    background-color: #e5ebff;
+    color: #2b24b4;
+}

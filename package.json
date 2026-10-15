@@ -1,0 +1,55 @@
+{
+  "name": "elm-klondike",
+  "version": "1.0.0",
+  "description": "Single-draw klondike solitaire in Elm, with a solver and guaranteed solvable hands.",
+  "keywords": [
+    "elm",
+    "solitaire",
+    "klondike"
+  ],
+  "homepage": "https://github.com/livcarman/elm-klondike#readme",
+  "bugs": {
+    "url": "https://github.com/livcarman/elm-klondike/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/livcarman/elm-klondike.git"
+  },
+  "license": "GPL-3.0-or-later",
+  "author": "Liv Carman <olivia.carman@gmail.com>",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "build": "npm run html:build && npm run css:build && elm-watch make",
+    "css:build": "node scripts/build-css.js",
+    "css:watch": "node scripts/watch-css.js",
+    "dev": "npm run html:build && concurrently -k -n html,css,elm,server -c magenta,yellow,green,cyan \"npm run html:watch\" \"npm run css:watch\" \"elm-watch hot\" \"http-server dist -a 127.0.0.1 -p 8000 -c-1\"",
+    "html:build": "node scripts/build-html.js",
+    "html:watch": "node scripts/watch-html.js",
+    "test": "elm-test"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.6",
+    "elm": "^0.19.3-0",
+    "elm-format": "^0.8.8",
+    "elm-review": "^2.13.5",
+    "elm-test": "^0.19.3-0",
+    "elm-watch": "^1.2.9",
+    "http-server": "^14.1.1",
+    "lightningcss-cli": "^1.33.0"
+  },
+  "overrides": {
+    "chokidar": "4.0.3"
+  },
+  "allowScripts": {
+    "elm-format@0.8.8": true,
+    "elm@0.19.3-0": true,
+    "lightningcss-cli@1.33.0": true
+  },
+  "dependencies": {
+    "normalize.css": "^8.0.1"
+  },
+  "browserslist": [
+    "defaults"
+  ]
+}
